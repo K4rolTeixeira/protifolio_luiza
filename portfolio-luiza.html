@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luiza Alcantara Bernardo — Bailarina</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Space+Grotesk:wght@400;500;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cor-fundo: #0f0d12;
+    --cor-fundo-alt: #181420;
+    --cor-papel: #f3ece2;
+    --cor-destaque: #e8543e;
+    --cor-destaque-suave: #f2b6a6;
+    --cor-linha: rgba(243,236,226,0.18);
+    --cor-texto-suave: rgba(243,236,226,0.6);
+    --fonte-display: 'Fraunces', serif;
+    --fonte-mono: 'Space Grotesk', sans-serif;
+    --fonte-corpo: 'Jost', sans-serif;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background: var(--cor-fundo);
+    color: var(--cor-papel);
+    font-family: var(--fonte-corpo);
+    overflow-x: hidden;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  /* ============ TEXTURA DE FUNDO (palco / cortina) ============ */
+  body::before{
+    content:'';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(232,84,62,0.18), transparent 60%),
+      repeating-linear-gradient(100deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 80px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  a{ color: inherit; text-decoration: none; }
+
+  /* ============ BARRA LATERAL FIXA (programa de teatro) ============ */
+  .ficha-tecnica{
+    position: fixed;
+    left: 0; top: 0; bottom: 0;
+    width: 64px;
+    border-right: 1px solid var(--cor-linha);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 32px 0;
+    z-index: 100;
+    mix-blend-mode: difference;
+  }
+  .ficha-tecnica .vertical{
+    font-family: var(--fonte-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    color: var(--cor-papel);
+  }
+  .ficha-tecnica .marcador{
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--cor-destaque);
+  }
+
+  @media (max-width: 768px){
+    .ficha-tecnica{ display:none; }
+  }
+
+  .conteudo{
+    margin-left: 64px;
+    position: relative;
+    z-index: 1;
+  }
+  @media (max-width: 768px){
+    .conteudo{ margin-left: 0; }
+  }
+
+  /* ============ HERO ============ */
+  .hero{
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8vh 6vw;
+    position: relative;
+  }
+
+  .hero .abertura{
+    font-family: var(--fonte-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--cor-destaque-suave);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: subir 0.9s ease forwards;
+    animation-delay: 0.1s;
+  }
+
+  .hero h1{
+    font-family: var(--fonte-display);
+    font-weight: 300;
+    font-size: clamp(3rem, 12vw, 9rem);
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+    overflow: hidden;
+  }
+  .hero h1 span{
+    display: block;
+    overflow: hidden;
+  }
+  .hero h1 span em{
+    display: block;
+    font-style: italic;
+    font-weight: 600;
+    transform: translateY(110%);
+    animation: subir-linha 1s cubic-bezier(.22,1,.36,1) forwards;
+  }
+  .hero h1 span:nth-child(1) em{ animation-delay: 0.2s; }
+  .hero h1 span:nth-child(2) em{ animation-delay: 0.35s; color: var(--cor-destaque); font-style: normal; font-weight: 300;}
+
+  @keyframes subir-linha{ to{ transform: translateY(0); } }
+  @keyframes subir{ to{ opacity:1; } }
+
+  .hero .legenda{
+    margin-top: 2.5rem;
+    max-width: 540px;
+    font-size: 1.05rem;
+    color: var(--cor-texto-suave);
+    font-weight: 300;
+    opacity: 0;
+    animation: subir 1s ease forwards;
+    animation-delay: 0.8s;
+  }
+
+  .hero .papeis{
+    margin-top: 3rem;
+    display: flex;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+    font-family: var(--fonte-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--cor-papel);
+    opacity: 0;
+    animation: subir 1s ease forwards;
+    animation-delay: 1s;
+  }
+  .hero .papeis span::before{
+    content: '— ';
+    color: var(--cor-destaque);
+  }
+
+  .hero .rolagem{
+    position: absolute;
+    bottom: 6vh;
+    right: 6vw;
+    font-family: var(--fonte-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--cor-texto-suave);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .rolagem .traco{
+    width: 1px; height: 50px;
+    background: linear-gradient(to bottom, var(--cor-destaque), transparent);
+    animation: pulsar 2s ease-in-out infinite;
+  }
+  @keyframes pulsar{ 0%,100%{ opacity: 0.3; } 50%{ opacity: 1; } }
+
+  /* ============ SEÇÕES ============ */
+  section{
+    padding: 14vh 6vw;
+    position: relative;
+    border-top: 1px solid var(--cor-linha);
+  }
+
+  .cabecalho-secao{
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 6vh;
+  }
+
+  .cabecalho-secao .ato{
+    font-family: var(--fonte-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--cor-destaque);
+  }
+
+  .cabecalho-secao h2{
+    font-family: var(--fonte-display);
+    font-weight: 300;
+    font-style: italic;
+    font-size: clamp(2.2rem, 6vw, 4.5rem);
+    letter-spacing: -0.01em;
+  }
+
+  /* ============ SOBRE ============ */
+  .sobre{
+    display: grid;
+    grid-template-columns: 1.1fr 1.4fr;
+    gap: 6vw;
+    align-items: start;
+  }
+  @media (max-width: 900px){
+    .sobre{ grid-template-columns: 1fr; }
+  }
+
+  .sobre .destaque-texto{
+    font-family: var(--fonte-display);
+    font-size: clamp(1.4rem, 2.6vw, 2.1rem);
+    font-weight: 300;
+    line-height: 1.45;
+    color: var(--cor-papel);
+  }
+  .sobre .destaque-texto .marca{
+    font-style: italic;
+    font-weight: 600;
+    color: var(--cor-destaque);
+  }
+
+  .sobre .corpo-texto{
+    font-size: 1.02rem;
+    color: var(--cor-texto-suave);
+    max-width: 520px;
+  }
+  .sobre .corpo-texto p{ margin-bottom: 1.3em; }
+
+  .sobre .corpo-texto strong{
+    color: var(--cor-papel);
+    font-weight: 500;
+  }
+
+  /* ============ HABILIDADES — barra de movimento ============ */
+  .habilidades-lista{
+    margin-top: 4rem;
+    border-top: 1px solid var(--cor-linha);
+  }
+  .habilidade-linha{
+    display: grid;
+    grid-template-columns: 60px 1fr auto;
+    align-items: center;
+    gap: 2rem;
+    padding: 1.4rem 0;
+    border-bottom: 1px solid var(--cor-linha);
+    transition: padding-left 0.4s ease, color 0.4s ease;
+  }
+  .habilidade-linha:hover{
+    padding-left: 1.5rem;
+    color: var(--cor-destaque-suave);
+  }
+  .habilidade-linha .num{
+    font-family: var(--fonte-mono);
+    font-size: 0.8rem;
+    color: var(--cor-texto-suave);
+  }
+  .habilidade-linha .nome{
+    font-family: var(--fonte-display);
+    font-size: clamp(1.1rem, 2.5vw, 1.7rem);
+    font-weight: 300;
+  }
+  .habilidade-linha .barra{
+    width: 160px;
+    height: 1px;
+    background: var(--cor-linha);
+    position: relative;
+    overflow: hidden;
+  }
+  @media (max-width: 600px){
+    .habilidade-linha{ grid-template-columns: 36px 1fr; }
+    .habilidade-linha .barra{ display:none; }
+  }
+  .habilidade-linha .barra::after{
+    content:'';
+    position:absolute; left:0; top:0; bottom:0;
+    width: var(--nivel, 80%);
+    background: var(--cor-destaque);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 1.2s cubic-bezier(.22,1,.36,1);
+  }
+  .habilidade-linha.visivel .barra::after{ transform: scaleX(1); }
+
+  /* ============ TRAJETÓRIA — linha do tempo de espetáculo ============ */
+  .trajetoria{
+    position: relative;
+  }
+  .ano-bloco{
+    display: grid;
+    grid-template-columns: 160px 1px 1fr;
+    gap: 0;
+    margin-bottom: 0;
+  }
+  .ano-bloco .periodo{
+    font-family: var(--fonte-mono);
+    font-size: 0.95rem;
+    letter-spacing: 0.1em;
+    padding: 2.5rem 2rem 2.5rem 0;
+    color: var(--cor-destaque-suave);
+    text-align: right;
+  }
+  .ano-bloco .eixo{
+    background: var(--cor-linha);
+    position: relative;
+  }
+  .ano-bloco .eixo::before{
+    content:'';
+    position:absolute;
+    left:50%; top: 2.6rem;
+    width: 9px; height: 9px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: var(--cor-fundo);
+    border: 2px solid var(--cor-destaque);
+  }
+  .ano-bloco .itens{
+    padding: 2.5rem 0 2.5rem 3rem;
+    border-bottom: 1px solid var(--cor-linha);
+  }
+  .ano-bloco:last-child .itens{ border-bottom: none; }
+  .ano-bloco .item{
+    font-family: var(--fonte-display);
+    font-size: clamp(1.2rem, 2.8vw, 1.9rem);
+    font-weight: 300;
+    line-height: 1.4;
+    margin-bottom: 0.6rem;
+  }
+  .ano-bloco .item .local{
+    font-style: italic;
+    color: var(--cor-destaque-suave);
+  }
+  .ano-bloco .item .papel{
+    display: block;
+    font-family: var(--fonte-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cor-texto-suave);
+    margin-top: 0.4rem;
+  }
+  .ano-bloco .item:last-child{ margin-bottom: 0; }
+
+  @media (max-width: 700px){
+    .ano-bloco{ grid-template-columns: 90px 1px 1fr; }
+    .ano-bloco .periodo{ font-size: 0.78rem; padding-right: 1rem; }
+    .ano-bloco .itens{ padding-left: 1.6rem; }
+  }
+
+  /* ============ FORMAÇÃO ============ */
+  .formacao-grid{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--cor-linha);
+    border: 1px solid var(--cor-linha);
+  }
+  @media (max-width: 760px){
+    .formacao-grid{ grid-template-columns: 1fr; }
+  }
+  .formacao-card{
+    background: var(--cor-fundo);
+    padding: 3.5rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .formacao-card .icone-acto{
+    font-family: var(--fonte-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--cor-destaque);
+    margin-bottom: 1.5rem;
+    display: block;
+  }
+  .formacao-card h3{
+    font-family: var(--fonte-display);
+    font-weight: 300;
+    font-style: italic;
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    margin-bottom: 1rem;
+    line-height: 1.3;
+  }
+  .formacao-card p{
+    color: var(--cor-texto-suave);
+    font-size: 0.98rem;
+    max-width: 380px;
+  }
+
+  /* ============ CONTATO / RODAPÉ ============ */
+  .contato{
+    text-align: center;
+    padding-bottom: 16vh;
+  }
+  .contato .ato{ display:block; margin-bottom: 2rem; }
+  .contato h2{
+    font-family: var(--fonte-display);
+    font-weight: 300;
+    font-size: clamp(2.8rem, 11vw, 8rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+  .contato h2 em{ font-style: italic; font-weight: 600; color: var(--cor-destaque); }
+  .contato .sub{
+    color: var(--cor-texto-suave);
+    font-size: 1.05rem;
+  }
+
+  .rodape-final{
+    text-align: center;
+    padding: 3rem 6vw;
+    font-family: var(--fonte-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--cor-texto-suave);
+    border-top: 1px solid var(--cor-linha);
+  }
+
+  /* ============ Reveal on scroll ============ */
+  .revelar{
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.9s cubic-bezier(.22,1,.36,1), transform 0.9s cubic-bezier(.22,1,.36,1);
+  }
+  .revelar.visivel{
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation: none !important; transition: none !important; }
+    .revelar, .hero h1 span em{ opacity:1; transform:none; }
+  }
+
+  /* foco visível para acessibilidade */
+  a:focus-visible{
+    outline: 2px solid var(--cor-destaque);
+    outline-offset: 4px;
+  }
+</style>
+</head>
+<body>
+
+  <aside class="ficha-tecnica" aria-hidden="true">
+    <span class="vertical">Bailarina</span>
+    <span class="marcador"></span>
+    <span class="vertical">2012 — em cena</span>
+  </aside>
+
+  <div class="conteudo">
+
+    <!-- HERO -->
+    <header class="hero">
+      <p class="abertura">Portfólio artístico</p>
+      <h1>
+        <span><em>Luiza</em></span>
+        <span><em>Alcantara Bernardo</em></span>
+      </h1>
+      <p class="legenda">
+        Sou bailarina e estudante de Educação Física. Uma trajetória em movimento desde 2012,
+        construída em palcos, festivais e produções que unem técnica, expressão e disciplina.
+      </p>
+      <div class="papeis">
+        <span>Performance de palco</span>
+        <span>Expressão cênica</span>
+        <span>Educação Física</span>
+      </div>
+      <div class="rolagem">
+        <span class="traco"></span>
+        Role
+      </div>
+    </header>
+
+    <!-- SOBRE -->
+    <section id="sobre">
+      <div class="cabecalho-secao">
+        <span class="ato">Ato I</span>
+        <h2>Sobre</h2>
+      </div>
+      <div class="sobre">
+        <p class="destaque-texto revelar">
+          Da sala de ensaio ao <span class="marca">palco</span> —
+          uma carreira construída apresentação após apresentação,
+          ano após ano.
+        </p>
+        <div class="corpo-texto revelar">
+          <p>
+            Com trajetória artística iniciada em <strong>2012</strong>, acumulo experiência
+            em festivais, mostras de dança, produções audiovisuais e espetáculos musicais,
+            desenvolvendo atuação em palco, interpretação cênica e trabalho em equipe.
+          </p>
+          <p>
+            Ao longo da minha formação, participei de apresentações anuais, festivais competitivos
+            e projetos artísticos que contribuíram para o meu desenvolvimento técnico e performático.
+            Busco constante aperfeiçoamento profissional, aliando os conhecimentos da
+            <strong>dança</strong> e da <strong>Educação Física</strong> para ampliar minha
+            compreensão do movimento e da performance corporal.
+          </p>
+        </div>
+      </div>
+
+      <!-- HABILIDADES -->
+      <div class="habilidades-lista">
+        <div class="habilidade-linha revelar">
+          <span class="num">01</span>
+          <span class="nome">Performance de palco</span>
+          <span class="barra" style="--nivel:92%"></span>
+        </div>
+        <div class="habilidade-linha revelar">
+          <span class="num">02</span>
+          <span class="nome">Expressão corporal e interpretação cênica</span>
+          <span class="barra" style="--nivel:90%"></span>
+        </div>
+        <div class="habilidade-linha revelar">
+          <span class="num">03</span>
+          <span class="nome">Trabalho em equipe</span>
+          <span class="barra" style="--nivel:95%"></span>
+        </div>
+        <div class="habilidade-linha revelar">
+          <span class="num">04</span>
+          <span class="nome">Aprendizagem coreográfica</span>
+          <span class="barra" style="--nivel:88%"></span>
+        </div>
+        <div class="habilidade-linha revelar">
+          <span class="num">05</span>
+          <span class="nome">Preparação física para dança</span>
+          <span class="barra" style="--nivel:85%"></span>
+        </div>
+        <div class="habilidade-linha revelar">
+          <span class="num">06</span>
+          <span class="nome">Comprometimento e disciplina artística</span>
+          <span class="barra" style="--nivel:97%"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIÊNCIA ARTÍSTICA -->
+    <section id="experiencia">
+      <div class="cabecalho-secao">
+        <span class="ato">Ato II</span>
+        <h2>Experiência artística</h2>
+      </div>
+
+      <div class="trajetoria">
+        <div class="ano-bloco revelar">
+          <div class="periodo">2012 – 2018</div>
+          <div class="eixo"></div>
+          <div class="itens">
+            <div class="item">
+              Festival de Dança <span class="local">Dinâmica do Corpo</span>
+              <span class="papel">Participação anual</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ano-bloco revelar">
+          <div class="periodo">2013 – 2019</div>
+          <div class="eixo"></div>
+          <div class="itens">
+            <div class="item">
+              Festival de Dança de <span class="local">Volta Redonda</span>
+              <span class="papel">Participação anual</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ano-bloco revelar">
+          <div class="periodo">2021 – 2025</div>
+          <div class="eixo"></div>
+          <div class="itens">
+            <div class="item">
+              Mostra de Dança <span class="local">Dinâmica do Corpo</span>
+              <span class="papel">Participação anual</span>
+            </div>
+            <div class="item">
+              Comercial de Natal — <span class="local">Bramil</span>
+              <span class="papel">Dançarina</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ano-bloco revelar">
+          <div class="periodo">2025</div>
+          <div class="eixo"></div>
+          <div class="itens">
+            <div class="item">
+              Musical <span class="local">A Família Addams</span> — Arte in Foco (Cruzeiro/SP)
+              <span class="papel">Elenco</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORMAÇÃO -->
+    <section id="formacao">
+      <div class="cabecalho-secao">
+        <span class="ato">Ato III</span>
+        <h2>Formação</h2>
+      </div>
+      <div class="formacao-grid revelar">
+        <div class="formacao-card">
+          <span class="icone-acto">Acadêmica</span>
+          <h3>Graduanda em Educação Física</h3>
+          <p>
+            Uma formação que une o estudo do corpo e do movimento à minha prática artística,
+            ampliando minha compreensão técnica da performance em cena.
+          </p>
+        </div>
+        <div class="formacao-card">
+          <span class="icone-acto">Artística</span>
+          <h3>Formação contínua em dança</h3>
+          <p>
+            Aulas, ensaios, workshops e apresentações artísticas como base
+            do meu aprendizado constante, dentro e fora do palco.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENCERRAMENTO -->
+    <section id="encerramento" class="contato">
+      <span class="ato">Cortina</span>
+      <h2 class="revelar">Até a <em>próxima</em><br>apresentação</h2>
+      <p class="sub revelar">Cada espetáculo é um novo capítulo nesta trajetória.</p>
+    </section>
+
+    <footer class="rodape-final">
+      Luiza Alcantara Bernardo · Bailarina · 2012 — em cena
+    </footer>
+
+  </div>
+
+  <script>
+    // Revelação de elementos ao rolar a página
+    const elementos = document.querySelectorAll('.revelar');
+    const observador = new IntersectionObserver((entradas) => {
+      entradas.forEach(entrada => {
+        if(entrada.isIntersecting){
+          entrada.target.classList.add('visivel');
+        }
+      });
+    }, { threshold: 0.15 });
+    elementos.forEach(el => observador.observe(el));
+
+    // Animação das barras de habilidade
+    const habilidades = document.querySelectorAll('.habilidade-linha');
+    const observadorHabilidades = new IntersectionObserver((entradas) => {
+      entradas.forEach(entrada => {
+        if(entrada.isIntersecting){
+          entrada.target.classList.add('visivel');
+        }
+      });
+    }, { threshold: 0.3 });
+    habilidades.forEach(el => observadorHabilidades.observe(el));
+  </script>
+
+</body>
+</html>
